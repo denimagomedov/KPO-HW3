@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "kpo-antiplagiarism",
+    "_postman_id": "c2e2531e-0000-4000-9000-postman",
+    "description": "Пример запросов к gateway и микросервисам",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Upload work (gateway)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "" },
+            { "key": "studentName", "value": "John Doe", "type": "text" },
+            { "key": "assignment", "value": "math-1", "type": "text" }
+          ]
+        },
+        "url": "{{gateway}}/api/works"
+      }
+    },
+    {
+      "name": "Reports by workId (gateway)",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/works/{{workId}}/reports"
+      }
+    },
+    {
+      "name": "Download file (storage)",
+      "request": {
+        "method": "GET",
+        "url": "{{storage}}/files/{{workId}}"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "gateway", "value": "http://localhost:8080" },
+    { "key": "storage", "value": "http://localhost:8081" },
+    { "key": "workId", "value": "" }
+  ]
+}
